@@ -10,7 +10,7 @@ export const site = {
   phoneDisplay: '(00) 00000-0000',
 
   email: 'contato@topografia.pro',
-  location: 'Sua Cidade, Estado',
+  location: 'São Bento do Sul, Santa Catarina',
   hours: 'Segunda a Sexta, 08h às 18h',
   serviceArea: 'Região de atuação principal',
 

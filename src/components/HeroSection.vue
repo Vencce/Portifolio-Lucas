@@ -14,7 +14,7 @@
 
         <h1 id="hero-title" class="hero-title">
           <span class="hero-greeting">Olá, sou</span>
-          <span class="hero-name">[Seu Nome]</span>
+          <span class="hero-name">[Lucas]</span>
           <span class="hero-role">Profissional de Topografia e Levantamentos Técnicos.</span>
         </h1>
 
