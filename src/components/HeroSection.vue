@@ -1,117 +1,181 @@
 <template>
-  <section class="hero-section">
+  <section class="hero-section" aria-labelledby="hero-title">
+    <!-- Curvas de nível: o elemento visual marcante da página -->
+    <div class="hero-contours" aria-hidden="true">
+      <ContourLines />
+    </div>
+
     <div class="container hero-container">
-      
       <div class="hero-content">
-        <span class="hero-badge">Topografia & Engenharia</span>
-        
-        <h1 class="hero-title">
-          Olá, sou <span class="highlight-name">[Seu Nome]</span><br/>
-          Profissional de Topografia e Levantamentos Técnicos.
+        <p class="hero-badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          Topografia e Engenharia
+        </p>
+
+        <h1 id="hero-title" class="hero-title">
+          <span class="hero-greeting">Olá, sou</span>
+          <span class="hero-name">[Seu Nome]</span>
+          <span class="hero-role">Profissional de Topografia e Levantamentos Técnicos.</span>
         </h1>
-        
+
         <p class="hero-subtitle">
           Precisão, tecnologia e confiança em cada levantamento. Especialista em coleta de dados espaciais para projetos de engenharia, arquitetura e georreferenciamento.
         </p>
-        
+
         <div class="hero-actions">
-          <a href="#projetos" class="btn btn-primary">Conhecer Projetos</a>
-          <a href="#contato" class="btn btn-outline">Entrar em Contato</a>
+          <a :href="hrefFor('projetos')" class="btn btn-primary" @click.prevent="goToSection('projetos')">
+            Conhecer projetos
+          </a>
+          <a :href="hrefFor('contato')" class="btn btn-outline" @click.prevent="goToSection('contato')">
+            Entrar em contato
+          </a>
         </div>
 
-        <div class="hero-stats">
+        <dl class="hero-stats">
           <div class="stat-item">
-            <span class="stat-number">+[X]</span>
-            <span class="stat-label">Anos de Exp.</span>
+            <dt class="stat-label">Anos de experiência</dt>
+            <dd class="stat-number">+[X]</dd>
           </div>
           <div class="stat-item">
-            <span class="stat-number">+[Y]</span>
-            <span class="stat-label">Projetos Entregues</span>
+            <dt class="stat-label">Projetos entregues</dt>
+            <dd class="stat-number">+[Y]</dd>
           </div>
           <div class="stat-item">
-            <span class="stat-number">Alta</span>
-            <span class="stat-label">Precisão Técnica</span>
+            <dt class="stat-label">Precisão técnica</dt>
+            <dd class="stat-number">Alta</dd>
           </div>
-        </div>
+        </dl>
       </div>
 
       <div class="hero-visual">
         <div class="image-wrapper">
-          <img 
-            src="https://via.placeholder.com/600x700.png?text=Sua+Foto+Profissional+Aqui" 
-            alt="Profissional de topografia realizando levantamento em campo" 
+          <img
+            src="https://via.placeholder.com/600x700.png?text=Sua+Foto+Profissional+Aqui"
+            alt="Profissional de topografia realizando levantamento em campo"
             class="hero-image"
+            width="600"
+            height="750"
+            fetchpriority="high"
           />
-          <div class="tech-accent top-right"></div>
-          <div class="tech-accent bottom-left"></div>
         </div>
+        <!-- Marcas de corte, como as de uma planta técnica -->
+        <span class="tech-accent top-right" aria-hidden="true"></span>
+        <span class="tech-accent bottom-left" aria-hidden="true"></span>
       </div>
-
     </div>
   </section>
 </template>
 
 <script setup>
+import ContourLines from './ContourLines.vue'
+import { useSectionNav } from '../composables/useSectionNav'
+
+const { hrefFor, goToSection } = useSectionNav()
 </script>
 
 <style scoped>
 .hero-section {
-  padding: 8rem 0 4rem;
-  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
   align-items: center;
+  min-height: 100vh;
+  min-height: min(100svh, 56rem);
+  padding: calc(var(--header-h) + 3rem) 0 4.5rem;
   background-color: var(--bg-primary);
 }
 
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem;
+.hero-contours {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: var(--brand-blue);
+  opacity: 0.14;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+
+[data-theme="dark"] .hero-contours {
+  opacity: 0.22;
 }
 
 .hero-container {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(2.5rem, 6vw, 5rem);
   align-items: center;
 }
 
 .hero-content {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  align-items: flex-start;
   min-width: 0;
 }
 
 .hero-badge {
-  align-self: flex-start;
-  background-color: rgba(197, 48, 48, 0.1);
-  color: var(--brand-accent);
-  padding: 0.5rem 1rem;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1.75rem;
+  padding: 0.45rem 1rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-pill);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--brand-green);
+  box-shadow: 0 0 0 4px var(--green-soft);
 }
 
 .hero-title {
-  font-size: 3rem;
-  line-height: 1.2;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 1.5rem;
 }
 
-.highlight-name {
-  color: var(--brand-blue);
+.hero-greeting {
+  font-family: var(--font-body);
+  font-size: var(--fs-lead);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-secondary);
+  margin-bottom: 0.35rem;
+}
+
+.hero-name {
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.hero-role {
+  max-width: 28ch;
+  margin-top: 1rem;
+  font-size: clamp(1.2rem, 1.05rem + 0.8vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--text-secondary);
 }
 
 .hero-subtitle {
-  font-size: 1.1rem;
-  line-height: 1.6;
-  color: var(--text-secondary);
-  margin-bottom: 1rem;
+  max-width: 34rem;
+  margin: 0 0 2rem;
+  font-size: var(--fs-lead);
+  line-height: 1.65;
 }
 
 .hero-actions {
@@ -120,61 +184,41 @@
   gap: 1rem;
 }
 
-.btn {
-  display: inline-block;
-  padding: 0.8rem 1.5rem;
-  border-radius: var(--radius-md);
-  font-weight: 600;
-  text-decoration: none;
-  transition: var(--transition);
-  text-align: center;
-}
-
-.btn-primary {
-  background-color: var(--brand-accent);
-  color: #ffffff;
-  border: 1px solid var(--brand-accent);
-}
-
-.btn-primary:hover {
-  background-color: var(--brand-blue);
-  border-color: var(--brand-blue);
-  color: #ffffff;
-}
-
-.btn-outline {
-  background-color: transparent;
-  color: var(--text-primary);
-  border: 1px solid var(--border-color);
-}
-
-.btn-outline:hover {
-  border-color: var(--text-primary);
-  background-color: var(--bg-secondary);
-}
-
 .hero-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 2rem;
-  margin-top: 2rem;
-  padding-top: 2rem;
+  gap: 1.5rem 0;
+  width: 100%;
+  margin-top: 2.75rem;
+  padding-top: 1.75rem;
   border-top: 1px solid var(--border-color);
 }
 
 .stat-item {
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse; /* dt (rótulo) vem antes no HTML, mas o número aparece em cima */
+  padding-right: 2rem;
+  margin-right: 2rem;
+  border-right: 1px solid var(--border-color);
+}
+
+.stat-item:last-child {
+  padding-right: 0;
+  margin-right: 0;
+  border-right: none;
 }
 
 .stat-number {
-  font-size: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
   font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
   color: var(--text-primary);
 }
 
 .stat-label {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--text-secondary);
 }
 
@@ -185,92 +229,78 @@
 
 .image-wrapper {
   position: relative;
-  border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: var(--card-shadow);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-secondary);
+  box-shadow: var(--shadow-lg);
 }
 
 .hero-image {
   width: 100%;
   height: auto;
-  display: block;
   object-fit: cover;
-  aspect-ratio: 4/5;
+  aspect-ratio: 4 / 5;
 }
 
 .tech-accent {
   position: absolute;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: 2px solid var(--brand-accent);
-  opacity: 0.8;
 }
 
 .tech-accent.top-right {
-  top: 1rem;
-  right: 1rem;
+  top: -14px;
+  right: -14px;
   border-bottom: none;
   border-left: none;
 }
 
 .tech-accent.bottom-left {
-  bottom: 1rem;
-  left: 1rem;
+  bottom: -14px;
+  left: -14px;
   border-top: none;
   border-right: none;
 }
 
-@media (max-width: 1024px) {
-  .hero-title {
-    font-size: 2.5rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .container {
-    padding: 0 1.25rem;
-  }
-
+@media (max-width: 900px) {
   .hero-section {
-    padding: 6rem 0 3rem;
+    min-height: auto;
+    padding-top: calc(var(--header-h) + 2rem);
   }
 
   .hero-container {
     grid-template-columns: 1fr;
-    gap: 3rem;
   }
 
-  .hero-content {
-    align-items: center;
-    text-align: center;
+  .hero-visual {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
   }
+}
 
-  .hero-badge {
-    align-self: center;
-  }
-
-  .hero-title {
-    font-size: 2.1rem;
-  }
-
+@media (max-width: 576px) {
   .hero-actions {
     flex-direction: column;
     width: 100%;
   }
 
-  .btn {
+  .hero-actions .btn {
     width: 100%;
   }
 
-  .hero-stats {
-    justify-content: center;
-    gap: 1.5rem;
-    width: 100%;
+  .stat-item {
+    padding-right: 1.25rem;
+    margin-right: 1.25rem;
   }
 
-  .image-wrapper {
-    max-width: 500px;
-    margin: 0 auto;
+  .tech-accent.top-right {
+    right: -6px;
+  }
+
+  .tech-accent.bottom-left {
+    left: -6px;
   }
 }
 </style>

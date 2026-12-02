@@ -1,84 +1,132 @@
 <template>
-  <section id="contato" class="contact-section">
+  <section id="contato" class="section contact-section" aria-labelledby="contact-title">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">Solicite um Orçamento</h2>
-        <p class="section-subtitle">Entre em contato para discutirmos as necessidades do seu projeto e encontrarmos a melhor solução em topografia.</p>
+        <h2 id="contact-title" class="section-title">Solicite um orçamento</h2>
+        <p class="section-subtitle">
+          Entre em contato para discutirmos as necessidades do seu projeto e encontrarmos a melhor solução em topografia.
+        </p>
       </div>
 
       <div class="contact-content">
         <div class="contact-info">
-          <div class="info-card">
+          <!-- WhatsApp / telefone (clicável: abre o WhatsApp) -->
+          <a class="info-card is-link" :href="whatsappLink()" target="_blank" rel="noopener noreferrer">
             <div class="info-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             </div>
             <div>
               <h3>WhatsApp / Telefone</h3>
-              <p>(00) 00000-0000</p>
+              <p>{{ site.phoneDisplay }}</p>
             </div>
-          </div>
+          </a>
 
-          <div class="info-card">
+          <!-- E-mail (clicável) -->
+          <a class="info-card is-link" :href="mailHref">
             <div class="info-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
             </div>
             <div>
               <h3>E-mail</h3>
-              <p>contato@topografia.pro</p>
+              <p>{{ site.email }}</p>
             </div>
-          </div>
+          </a>
 
+          <!-- Atendimento (informativo) -->
           <div class="info-card">
             <div class="info-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
             </div>
             <div>
               <h3>Atendimento</h3>
-              <p>Segunda a Sexta, 08h às 18h</p>
-              <p>Região de atuação principal</p>
+              <p>{{ site.hours }}</p>
+              <p>{{ site.serviceArea }}</p>
             </div>
           </div>
         </div>
 
         <div class="contact-form-wrapper">
-          <form @submit.prevent="submitForm" class="contact-form">
+          <form class="contact-form" @submit.prevent="submitForm">
             <div class="form-group">
-              <label for="name">Nome Completo</label>
-              <input type="text" id="name" v-model="form.name" required placeholder="Digite seu nome" />
+              <label for="name">Nome completo</label>
+              <input
+                id="name"
+                v-model.trim="form.name"
+                type="text"
+                name="name"
+                autocomplete="name"
+                required
+                placeholder="Digite seu nome"
+              />
             </div>
 
             <div class="form-row">
               <div class="form-group">
                 <label for="phone">Telefone / WhatsApp</label>
-                <input type="tel" id="phone" v-model="form.phone" required placeholder="(00) 00000-0000" />
+                <input
+                  id="phone"
+                  :value="form.phone"
+                  type="tel"
+                  name="tel"
+                  inputmode="tel"
+                  autocomplete="tel-national"
+                  required
+                  maxlength="15"
+                  pattern="\(\d{2}\) \d{4,5}-\d{4}"
+                  title="Informe o DDD e o número. Ex.: (11) 99999-9999"
+                  placeholder="(00) 00000-0000"
+                  @input="onPhoneInput"
+                />
               </div>
               <div class="form-group">
-                <label for="email">E-mail</label>
-                <input type="email" id="email" v-model="form.email" required placeholder="seu@email.com" />
+                <label for="email">E-mail <span class="optional">(opcional)</span></label>
+                <input
+                  id="email"
+                  v-model.trim="form.email"
+                  type="email"
+                  name="email"
+                  autocomplete="email"
+                  placeholder="seu@email.com"
+                />
               </div>
             </div>
 
             <div class="form-group">
-              <label for="service">Tipo de Serviço</label>
-              <select id="service" v-model="form.service" required>
-                <option value="" disabled selected>Selecione uma opção</option>
-                <option value="Levantamento Planialtimétrico">Levantamento Planialtimétrico</option>
-                <option value="Georreferenciamento">Georreferenciamento</option>
-                <option value="Locação de Obras">Locação de Obras</option>
-                <option value="Mapeamento com Drone">Mapeamento com Drone</option>
+              <label for="service">Tipo de serviço</label>
+              <select id="service" v-model="form.service" name="service" required>
+                <option value="" disabled>Selecione uma opção</option>
+                <option v-for="service in services" :key="service.id" :value="service.title">
+                  {{ service.title }}
+                </option>
                 <option value="Outro">Outro</option>
               </select>
             </div>
 
             <div class="form-group">
-              <label for="message">Descrição da Necessidade</label>
-              <textarea id="message" v-model="form.message" rows="5" required placeholder="Descreva brevemente o que você precisa..."></textarea>
+              <label for="message">Descrição da necessidade</label>
+              <textarea
+                id="message"
+                v-model.trim="form.message"
+                name="message"
+                rows="5"
+                required
+                placeholder="Descreva brevemente o que você precisa (local, tamanho aproximado da área, prazo)..."
+              ></textarea>
             </div>
 
-            <button type="submit" class="btn-submit">
+            <button type="submit" class="btn btn-primary btn-submit">
               Enviar via WhatsApp
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
             </button>
+
+            <p v-if="!sentLink" class="form-note">
+              Ao enviar, abrimos o WhatsApp com a sua mensagem já preenchida.
+            </p>
+
+            <p v-else class="form-feedback" role="status">
+              Abrimos o WhatsApp em uma nova aba. Se ele não abriu,
+              <a :href="sentLink" target="_blank" rel="noopener noreferrer">toque aqui para enviar a mensagem</a>.
+            </p>
           </form>
         </div>
       </div>
@@ -87,143 +135,144 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
+import { site, mailHref, whatsappLink } from '../config/site'
+import { services } from '../data/services'
+import { useContactStore } from '../stores/contact'
 
-const form = ref({
-  name: '',
-  phone: '',
-  email: '',
-  service: '',
-  message: ''
-})
+const contactStore = useContactStore()
 
+const emptyForm = () => ({ name: '', phone: '', email: '', service: '', message: '' })
+const form = ref(emptyForm())
+const sentLink = ref('')
+
+// Quando a pessoa clica em "Pedir orçamento" num serviço, o tipo já vem selecionado
+watch(
+  () => contactStore.requestedService,
+  (title) => {
+    if (!title) return
+    form.value.service = title
+    sentLink.value = ''
+    contactStore.clearRequest()
+  },
+  { immediate: true }
+)
+
+// Máscara de telefone brasileiro: (11) 99999-9999
+const formatPhone = (value) => {
+  const digits = value.replace(/\D/g, '').slice(0, 11)
+  if (digits.length <= 2) return digits
+  if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`
+  if (digits.length <= 10) return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`
+  return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`
+}
+
+const onPhoneInput = (event) => {
+  form.value.phone = formatPhone(event.target.value)
+  event.target.value = form.value.phone
+}
+
+// Os campos obrigatórios são validados pelo próprio navegador (atributo "required"),
+// com mensagens no campo, no lugar do alert() que existia antes.
 const submitForm = () => {
-  if (!form.value.name || !form.value.phone || !form.value.service || !form.value.message) {
-    alert('Por favor, preencha os campos obrigatórios.')
-    return
-  }
+  const { name, phone, email, service, message } = form.value
 
-  const phoneNumber = '5500000000000'
-  
-  const textMessage = `Olá, meu nome é ${form.value.name}.
-*Telefone/WhatsApp:* ${form.value.phone}
-*E-mail:* ${form.value.email}
-*Serviço desejado:* ${form.value.service}
+  const lines = [`Olá, meu nome é ${name}.`, `*Telefone/WhatsApp:* ${phone}`]
+  if (email) lines.push(`*E-mail:* ${email}`)
+  lines.push(`*Serviço desejado:* ${service}`, '', '*Mensagem:*', message)
 
-*Mensagem:*
-${form.value.message}`
+  const url = whatsappLink(lines.join('\n'))
+  window.open(url, '_blank', 'noopener')
 
-  const encodedMessage = encodeURIComponent(textMessage)
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`
-  
-  window.open(whatsappUrl, '_blank')
+  sentLink.value = url
+  form.value = emptyForm()
 }
 </script>
 
 <style scoped>
 .contact-section {
-  padding: 6rem 0;
   background-color: var(--bg-secondary);
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem;
-}
-
-.section-header {
-  text-align: center;
-  margin-bottom: 4rem;
-}
-
-.section-title {
-  font-size: 2.5rem;
-  color: var(--text-primary);
-  margin-bottom: 1rem;
-}
-
-.section-subtitle {
-  font-size: 1.1rem;
-  color: var(--text-secondary);
-  max-width: 600px;
-  margin: 0 auto;
 }
 
 .contact-content {
   display: grid;
   grid-template-columns: 1fr 1.5fr;
-  gap: 4rem;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
 }
 
 .contact-info {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1rem;
 }
 
 .info-card {
   display: flex;
   align-items: flex-start;
-  gap: 1.5rem;
-  padding: 1.5rem;
+  gap: 1.25rem;
+  padding: 1.4rem 1.5rem;
   background-color: var(--bg-primary);
-  border-radius: var(--radius-lg);
   border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  color: inherit;
   transition: var(--transition);
 }
 
-.info-card:hover {
+/* Só os cartões clicáveis reagem ao hover */
+.info-card.is-link:hover {
   border-color: var(--brand-accent);
   box-shadow: var(--card-shadow);
+  color: inherit;
 }
 
 .info-icon {
-  background-color: rgba(43, 108, 176, 0.1);
-  color: var(--brand-accent);
-  padding: 1rem;
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  padding: 0.9rem;
+  background-color: var(--accent-soft);
+  color: var(--brand-accent);
+  border-radius: 50%;
 }
 
 .info-card h3 {
-  font-size: 1.1rem;
-  color: var(--text-primary);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.35rem;
+  font-size: 1.05rem;
 }
 
 .info-card p {
-  color: var(--text-secondary);
+  margin: 0;
   font-size: 0.95rem;
   line-height: 1.5;
 }
 
 .contact-form-wrapper {
+  padding: clamp(1.5rem, 4vw, 3rem);
   background-color: var(--bg-primary);
-  padding: 3rem;
-  border-radius: var(--radius-lg);
   border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
   box-shadow: var(--card-shadow);
 }
 
 .contact-form {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.4rem;
 }
 
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
+  gap: 1.4rem;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  min-width: 0;
 }
 
 .form-group label {
@@ -232,47 +281,78 @@ ${form.value.message}`
   color: var(--text-primary);
 }
 
+.optional {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
 .form-group input,
 .form-group select,
 .form-group textarea {
   width: 100%;
   padding: 0.8rem 1rem;
+  background-color: var(--bg-secondary);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  background-color: var(--bg-secondary);
   color: var(--text-primary);
+  font-family: inherit;
   font-size: 1rem;
   transition: var(--transition);
-  font-family: inherit;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 7.5rem;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
 }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: var(--brand-accent);
-  box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.1);
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 3px var(--blue-soft);
+}
+
+/* Erro só depois que a pessoa interagiu com o campo */
+.form-group input:user-invalid,
+.form-group select:user-invalid,
+.form-group textarea:user-invalid {
+  border-color: var(--brand-red);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .btn-submit {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.8rem;
-  background-color: var(--brand-accent);
-  color: #ffffff;
-  border: none;
+  width: 100%;
+  margin-top: 0.25rem;
   padding: 1rem 2rem;
-  border-radius: var(--radius-md);
-  font-size: 1.1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: var(--transition);
-  margin-top: 1rem;
+  font-size: 1.05rem;
 }
 
-.btn-submit:hover {
-  background-color: var(--brand-blue);
+.form-note,
+.form-feedback {
+  margin: 0;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.form-feedback {
+  padding: 0.9rem 1rem;
+  background-color: var(--green-soft);
+  border: 1px solid var(--brand-green);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+}
+
+.form-feedback a {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: underline;
 }
 
 @media (max-width: 992px) {
@@ -281,12 +361,9 @@ ${form.value.message}`
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .form-row {
     grid-template-columns: 1fr;
-  }
-  .contact-form-wrapper {
-    padding: 2rem;
   }
 }
 </style>

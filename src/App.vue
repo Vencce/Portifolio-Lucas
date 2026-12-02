@@ -1,9 +1,11 @@
 <template>
   <div class="app-wrapper">
+    <a href="#main" class="skip-link" @click.prevent="focusMain">Pular para o conteúdo</a>
+
     <AppHeader />
-    
+
     <!-- O router-view carrega a HomeView ou a ProjectDetailView dependendo da URL -->
-    <main class="main-content">
+    <main id="main" class="main-content" tabindex="-1">
       <router-view v-slot="{ Component }">
         <transition name="fade" mode="out-in">
           <component :is="Component" />
@@ -18,6 +20,13 @@
 <script setup>
 import AppHeader from './components/AppHeader.vue'
 import AppFooter from './components/AppFooter.vue'
+
+// href="#main" quebraria o roteador; focamos o <main> manualmente.
+const focusMain = () => {
+  const main = document.getElementById('main')
+  main?.focus({ preventScroll: false })
+  main?.scrollIntoView()
+}
 </script>
 
 <style>
@@ -33,6 +42,10 @@ import AppFooter from './components/AppFooter.vue'
 
 .main-content {
   flex-grow: 1;
+}
+
+.main-content:focus {
+  outline: none;
 }
 
 /* Transição suave entre as páginas (Home -> Detalhes do Projeto) */
