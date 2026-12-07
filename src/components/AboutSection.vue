@@ -2,35 +2,21 @@
   <section id="sobre" class="section about-section" aria-labelledby="about-title">
     <div class="container">
       <div class="about-grid">
-        <div class="about-visual">
-          <div class="image-wrapper">
-            <img
-              src="https://via.placeholder.com/600x800.png?text=Sua+Foto+Aqui"
-              alt="Retrato do profissional de topografia"
-              class="profile-img"
-              width="600"
-              height="800"
-              loading="lazy"
-            />
-          </div>
-          <div class="experience-badge">
-            <span class="years">+X</span>
-            <span class="label">Anos de experiência</span>
-          </div>
+        <div class="about-heading">
+          <h2 id="about-title" class="section-title">Sobre mim</h2>
+          <p class="professional-title">Tecnólogo em Topografia &amp; Georreferenciamento</p>
         </div>
 
         <div class="about-content">
-          <div class="about-heading">
-            <h2 id="about-title" class="section-title">Sobre mim</h2>
-            <p class="professional-title">Tecnólogo em Topografia &amp; Georreferenciamento</p>
-          </div>
-
           <div class="bio">
-            <p>
+            <p class="bio-lead">
               Sou um profissional dedicado à precisão espacial e à entrega de dados confiáveis para projetos de engenharia, arquitetura e regularização fundiária.
             </p>
             <p>
               Minha atuação é pautada pelo rigor técnico, cumprimento de prazos e pela utilização das melhores tecnologias disponíveis no mercado para garantir que seu projeto inicie com a base mais sólida possível: a realidade do terreno.
+            </p>
+            <p>
+              [Conte aqui um pouco da sua trajetória: onde começou, os tipos de obra e de cliente que já atendeu e o que diferencia o seu trabalho em campo.]
             </p>
           </div>
 
@@ -79,69 +65,12 @@
 
 .about-grid {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: clamp(3rem, 6vw, 5rem);
-  align-items: center;
-}
-
-.about-visual {
-  position: relative;
-  min-width: 0;
-}
-
-.image-wrapper {
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  background-color: var(--bg-secondary);
-  box-shadow: var(--card-shadow);
-}
-
-.profile-img {
-  width: 100%;
-  height: auto;
-  object-fit: cover;
-  aspect-ratio: 3 / 4;
-}
-
-.experience-badge {
-  position: absolute;
-  bottom: 1.5rem;
-  right: -1.5rem;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  max-width: 9.5rem;
-  padding: 1.1rem 1.4rem;
-  background-color: var(--brand-accent);
-  color: #ffffff;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-}
-
-.experience-badge .years {
-  font-family: var(--font-display);
-  font-size: 2.2rem;
-  font-weight: 800;
-  line-height: 1;
-  margin-bottom: 0.35rem;
-}
-
-.experience-badge .label {
-  font-size: 0.9rem;
-  font-weight: 500;
-  line-height: 1.3;
-}
-
-.about-content {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  min-width: 0;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
 }
 
 .about-heading .section-title {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.6rem;
 }
 
 .professional-title {
@@ -151,13 +80,26 @@
   color: var(--text-primary);
 }
 
+.about-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  min-width: 0;
+}
+
 .bio {
-  max-width: 60ch;
+  max-width: 62ch;
 }
 
 .bio p {
   font-size: 1.05rem;
-  line-height: 1.7;
+  line-height: 1.75;
+}
+
+.bio .bio-lead {
+  color: var(--text-primary);
+  font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.35rem);
+  line-height: 1.55;
 }
 
 .bio p:last-child {
@@ -223,19 +165,23 @@
   font-weight: 500;
 }
 
-@media (max-width: 992px) {
+/* Sem foto: título à esquerda e texto à direita, em duas colunas no desktop */
+@media (min-width: 992px) {
   .about-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+    gap: clamp(3rem, 6vw, 5rem);
+    align-items: start;
   }
 
-  .about-visual {
-    width: 100%;
-    max-width: 460px;
+  .about-heading {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
   }
+}
 
-  .experience-badge {
-    right: 1rem;
-    bottom: 1rem;
+@media (min-width: 640px) {
+  .credentials-grid {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
@@ -243,16 +189,6 @@
   .credential-item {
     padding: 1rem;
     gap: 1rem;
-  }
-
-  .experience-badge {
-    padding: 0.9rem 1.1rem;
-    right: 0.75rem;
-    bottom: 0.75rem;
-  }
-
-  .experience-badge .years {
-    font-size: 1.75rem;
   }
 }
 </style>

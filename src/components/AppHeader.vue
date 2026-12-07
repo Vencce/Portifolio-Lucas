@@ -37,16 +37,8 @@
         </ul>
       </nav>
 
-      <!-- Ações (Orçamento, Tema e Menu Mobile) -->
+      <!-- Ações (Tema e Menu Mobile) -->
       <div class="header-actions">
-        <a
-          :href="hrefFor('contato')"
-          class="btn btn-primary btn-sm header-cta"
-          @click.prevent="navigate('contato')"
-        >
-          Solicitar orçamento
-        </a>
-
         <ThemeToggle />
 
         <button
@@ -70,15 +62,6 @@
           <li v-for="link in links" :key="link.id">
             <a :href="hrefFor(link.id)" @click.prevent="navigate(link.id)">{{ link.label }}</a>
           </li>
-          <li class="mobile-cta">
-            <a
-              :href="hrefFor('contato')"
-              class="btn btn-primary"
-              @click.prevent="navigate('contato')"
-            >
-              Solicitar orçamento
-            </a>
-          </li>
         </ul>
       </nav>
     </transition>
@@ -97,8 +80,7 @@ const { hrefFor, goToSection, goTop } = useSectionNav()
 const links = [
   { id: 'sobre', label: 'Sobre' },
   { id: 'servicos', label: 'Serviços' },
-  { id: 'projetos', label: 'Projetos' },
-  { id: 'contato', label: 'Contato' }
+  { id: 'projetos', label: 'Projetos' }
 ]
 
 const isScrolled = ref(false)
@@ -337,18 +319,10 @@ onUnmounted(() => {
   color: var(--accent-text);
 }
 
-.mobile-cta {
-  padding: 0.75rem 1.25rem 0;
-}
-
-.mobile-cta .btn {
-  width: 100%;
-}
 
 /* Responsividade */
 @media (max-width: 900px) {
   .desktop-nav { display: none; }
-  .header-cta { display: none; }
   .mobile-menu-btn { display: block; }
   .mobile-nav { display: block; position: absolute; top: 100%; left: 0; width: 100%; }
 }

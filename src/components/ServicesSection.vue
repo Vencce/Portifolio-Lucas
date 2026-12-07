@@ -12,11 +12,6 @@
           <h3 class="service-title">{{ service.title }}</h3>
           <p class="service-desc">{{ service.description }}</p>
 
-          <button type="button" class="service-link" @click="askQuote(service.title)">
-            Pedir orçamento
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            <span class="sr-only">de {{ service.title }}</span>
-          </button>
         </li>
       </ul>
     </div>
@@ -25,17 +20,6 @@
 
 <script setup>
 import { services } from '../data/services'
-import { useContactStore } from '../stores/contact'
-import { useSectionNav } from '../composables/useSectionNav'
-
-const contactStore = useContactStore()
-const { goToSection } = useSectionNav()
-
-// Deixa o serviço escolhido já selecionado no formulário e leva a pessoa até lá
-const askQuote = (title) => {
-  contactStore.requestService(title)
-  goToSection('contato')
-}
 </script>
 
 <style scoped>
@@ -82,27 +66,9 @@ const askQuote = (title) => {
 
 .service-desc {
   flex-grow: 1;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0;
   font-size: 0.975rem;
   line-height: 1.6;
 }
 
-.service-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0;
-  background: none;
-  border: none;
-  color: var(--accent-text);
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: var(--transition);
-}
-
-.service-link:hover {
-  color: var(--brand-blue);
-  gap: 0.8rem;
-}
 </style>

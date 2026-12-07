@@ -14,7 +14,7 @@
 
         <h1 id="hero-title" class="hero-title">
           <span class="hero-greeting">Olá, sou</span>
-          <span class="hero-name">[Lucas]</span>
+          <span class="hero-name">[Seu Nome]</span>
           <span class="hero-role">Profissional de Topografia e Levantamentos Técnicos.</span>
         </h1>
 
@@ -26,8 +26,9 @@
           <a :href="hrefFor('projetos')" class="btn btn-primary" @click.prevent="goToSection('projetos')">
             Conhecer projetos
           </a>
-          <a :href="hrefFor('contato')" class="btn btn-outline" @click.prevent="goToSection('contato')">
-            Entrar em contato
+          <a :href="mailHref" class="btn btn-outline btn-email">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            {{ site.email }}
           </a>
         </div>
 
@@ -68,6 +69,7 @@
 
 <script setup>
 import ContourLines from './ContourLines.vue'
+import { site, mailHref } from '../config/site'
 import { useSectionNav } from '../composables/useSectionNav'
 
 const { hrefFor, goToSection } = useSectionNav()
@@ -182,6 +184,10 @@ const { hrefFor, goToSection } = useSectionNav()
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
+}
+
+.btn-email {
+  overflow-wrap: anywhere;
 }
 
 .hero-stats {

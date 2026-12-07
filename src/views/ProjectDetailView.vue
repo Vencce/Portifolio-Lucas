@@ -71,26 +71,6 @@
         </section>
       </div>
 
-      <!-- Contato específico do projeto -->
-      <section class="project-comments" aria-labelledby="doubts-title">
-        <h2 id="doubts-title">Ficou com dúvidas sobre este levantamento?</h2>
-        <p>
-          Devido à privacidade técnica, discussões abertas estão desabilitadas. Envie uma mensagem direta referente a este projeto.
-        </p>
-
-        <form class="comment-form" @submit.prevent="requestQuote">
-          <div class="form-group">
-            <label for="detail-name">Seu nome</label>
-            <input id="detail-name" v-model.trim="form.name" type="text" autocomplete="name" placeholder="Como devo te chamar?" required />
-          </div>
-          <div class="form-group">
-            <label for="detail-message">Sua dúvida ou pedido de orçamento</label>
-            <textarea id="detail-message" v-model.trim="form.message" rows="4" placeholder="Conte o que você precisa..." required></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary">Solicitar orçamento para serviço semelhante</button>
-          <p class="form-note">Ao enviar, abrimos o WhatsApp com a sua mensagem já preenchida.</p>
-        </form>
-      </section>
     </div>
 
     <!-- Lightbox -->
@@ -135,7 +115,6 @@
 import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { projects } from '../data/projects'
-import { whatsappLink } from '../config/site'
 import { useSectionNav } from '../composables/useSectionNav'
 
 const route = useRoute()
@@ -143,7 +122,6 @@ const { hrefFor, goToSection } = useSectionNav()
 
 const project = computed(() => projects.find((p) => p.slug === route.params.slug))
 const coverFailed = ref(false)
-const form = ref({ name: '', message: '' })
 
 /* ---------- Título da aba e rolagem ao abrir a página ---------- */
 const previousTitle = document.title
@@ -163,12 +141,6 @@ onUnmounted(() => {
   unlockScroll()
   window.removeEventListener('keydown', onKeydown)
 })
-
-/* ---------- WhatsApp ---------- */
-const requestQuote = () => {
-  const text = `Olá, meu nome é ${form.value.name}. Gostaria de falar sobre o projeto "${project.value.title}". ${form.value.message}`
-  window.open(whatsappLink(text), '_blank', 'noopener')
-}
 
 /* ---------- Lightbox da galeria ---------- */
 const lightboxIndex = ref(null)
@@ -386,69 +358,6 @@ onMounted(() => {
 
 .gallery-item:hover .gallery-img {
   transform: scale(1.04);
-}
-
-/* ---------- Contato do projeto ---------- */
-.project-comments {
-  max-width: 44rem;
-  margin: clamp(3rem, 6vw, 5rem) auto 0;
-  padding: clamp(1.5rem, 4vw, 3rem);
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-}
-
-.project-comments h2 {
-  font-size: var(--fs-h3);
-}
-
-.comment-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  margin-top: 1.75rem;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.form-group label {
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.comment-form input,
-.comment-form textarea {
-  width: 100%;
-  padding: 0.8rem 1rem;
-  background: var(--bg-primary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  color: var(--text-primary);
-  font-family: inherit;
-  font-size: 1rem;
-  transition: var(--transition);
-}
-
-.comment-form textarea {
-  resize: vertical;
-}
-
-.comment-form input:focus,
-.comment-form textarea:focus {
-  outline: none;
-  border-color: var(--brand-blue);
-  box-shadow: 0 0 0 3px var(--blue-soft);
-}
-
-.form-note {
-  margin: 0;
-  font-size: 0.9rem;
-  text-align: center;
 }
 
 /* ---------- Não encontrado ---------- */

@@ -30,9 +30,6 @@
 
       <div v-if="filteredProjects.length === 0" class="empty-state">
         <p>Novos projetos serão publicados em breve.</p>
-        <a :href="hrefFor('contato')" class="btn btn-outline" @click.prevent="goToSection('contato')">
-          Fale comigo sobre o seu projeto
-        </a>
       </div>
     </div>
   </section>
@@ -42,10 +39,6 @@
 import { ref, computed } from 'vue'
 import { projects } from '../data/projects'
 import ProjectCard from './ProjectCard.vue'
-import { useSectionNav } from '../composables/useSectionNav'
-
-const { hrefFor, goToSection } = useSectionNav()
-
 const ALL = 'Todos'
 const activeFilter = ref(ALL)
 
