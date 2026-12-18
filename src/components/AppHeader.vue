@@ -79,7 +79,6 @@ const { hrefFor, goToSection, goTop } = useSectionNav()
 
 const links = [
   { id: 'sobre', label: 'Sobre' },
-  { id: 'servicos', label: 'Serviços' },
   { id: 'projetos', label: 'Projetos' }
 ]
 
@@ -279,6 +278,7 @@ onUnmounted(() => {
 .hamburger::after {
   content: '';
   position: absolute;
+  left: 0; /* sem isso as barras de cima e de baixo ficavam deslocadas */
   width: 24px;
   height: 2px;
   background-color: var(--text-primary);

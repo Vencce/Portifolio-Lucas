@@ -1,10 +1,10 @@
 // Dados do profissional em um lugar só.
 
 export const site = {
-  ownerName: 'Nome do Profissional',
+  ownerName: 'Lucas Rosá',
 
   // Único contato do site: aparece no início da página, ao lado da foto de capa.
-  email: 'contato@topografia.pro',
+  email: 'lcsror@gmail.com',
 
   // Deixe vazio ('') para esconder o ícone no rodapé até ter o link real.
   social: {

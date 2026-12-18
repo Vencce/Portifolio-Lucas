@@ -30,14 +30,6 @@
           </ul>
         </nav>
 
-        <nav class="footer-links" aria-label="Rodapé: serviços">
-          <h3>Serviços</h3>
-          <ul>
-            <li v-for="service in services" :key="service.id">
-              <a :href="hrefFor('servicos')" @click.prevent="goToSection('servicos')">{{ service.title }}</a>
-            </li>
-          </ul>
-        </nav>
 
       </div>
 
@@ -51,7 +43,6 @@
 <script setup>
 import { computed } from 'vue'
 import { site } from '../config/site'
-import { services } from '../data/services'
 import { useSectionNav } from '../composables/useSectionNav'
 
 const { hrefFor, goToSection, goTop } = useSectionNav()
@@ -68,7 +59,7 @@ const currentYear = computed(() => new Date().getFullYear())
 
 .footer-content {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: 2fr 1fr;
   gap: 3rem;
   margin-bottom: 3rem;
 }

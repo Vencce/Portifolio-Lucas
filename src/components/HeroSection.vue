@@ -14,12 +14,12 @@
 
         <h1 id="hero-title" class="hero-title">
           <span class="hero-greeting">Olá, sou</span>
-          <span class="hero-name">[Seu Nome]</span>
-          <span class="hero-role">Profissional de Topografia e Levantamentos Técnicos.</span>
+          <span class="hero-name">Lucas Rosá</span>
+          <span class="hero-role">Desenhista Técnico e Projetista</span>
         </h1>
 
         <p class="hero-subtitle">
-          Precisão, tecnologia e confiança em cada levantamento. Especialista em coleta de dados espaciais para projetos de engenharia, arquitetura e georreferenciamento.
+          Atuação no desenvolvimento de projetos técnicos voltados a terrenos e imóveis. Experiência com projetos de retificação, usucapião, desmembramento, unificação e terraplanagem. Conhecimento técnico, atenção aos detalhes e compromisso com a qualidade em cada projeto.
         </p>
 
         <div class="hero-actions">
@@ -31,33 +31,27 @@
             {{ site.email }}
           </a>
         </div>
-
-        <dl class="hero-stats">
-          <div class="stat-item">
-            <dt class="stat-label">Anos de experiência</dt>
-            <dd class="stat-number">+[X]</dd>
-          </div>
-          <div class="stat-item">
-            <dt class="stat-label">Projetos entregues</dt>
-            <dd class="stat-number">+[Y]</dd>
-          </div>
-          <div class="stat-item">
-            <dt class="stat-label">Precisão técnica</dt>
-            <dd class="stat-number">Alta</dd>
-          </div>
-        </dl>
       </div>
 
       <div class="hero-visual">
         <div class="image-wrapper">
           <img
-            src="https://via.placeholder.com/600x700.png?text=Sua+Foto+Profissional+Aqui"
-            alt="Profissional de topografia realizando levantamento em campo"
+            v-if="photo"
+            :src="photo"
+            alt="Foto de Lucas Rosá"
             class="hero-image"
             width="600"
             height="750"
             fetchpriority="high"
           />
+
+          <!-- Enquanto a foto não chega, um espaço reservado com a identidade do site -->
+          <div v-else class="photo-placeholder" role="img" aria-label="Foto de Lucas Rosá (em breve)">
+            <div class="placeholder-contours" aria-hidden="true">
+              <ContourLines />
+            </div>
+            <span class="placeholder-initials" aria-hidden="true">LR</span>
+          </div>
         </div>
         <!-- Marcas de corte, como as de uma planta técnica -->
         <span class="tech-accent top-right" aria-hidden="true"></span>
@@ -73,6 +67,13 @@ import { site, mailHref } from '../config/site'
 import { useSectionNav } from '../composables/useSectionNav'
 
 const { hrefFor, goToSection } = useSectionNav()
+
+// COMO COLOCAR A FOTO DA CAPA:
+// 1) salve a imagem em src/assets (ex.: lucas-capa.jpg, em retrato, proporção 4:5)
+// 2) troque a linha "const photo = ''" por:
+//      import photo from '../assets/lucas-capa.jpg'
+//    (o import vai junto dos outros, no topo deste bloco)
+const photo = ''
 </script>
 
 <style scoped>
@@ -190,43 +191,6 @@ const { hrefFor, goToSection } = useSectionNav()
   overflow-wrap: anywhere;
 }
 
-.hero-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem 0;
-  width: 100%;
-  margin-top: 2.75rem;
-  padding-top: 1.75rem;
-  border-top: 1px solid var(--border-color);
-}
-
-.stat-item {
-  display: flex;
-  flex-direction: column-reverse; /* dt (rótulo) vem antes no HTML, mas o número aparece em cima */
-  padding-right: 2rem;
-  margin-right: 2rem;
-  border-right: 1px solid var(--border-color);
-}
-
-.stat-item:last-child {
-  padding-right: 0;
-  margin-right: 0;
-  border-right: none;
-}
-
-.stat-number {
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 700;
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-primary);
-}
-
-.stat-label {
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-}
 
 .hero-visual {
   position: relative;
@@ -246,6 +210,30 @@ const { hrefFor, goToSection } = useSectionNav()
   height: auto;
   object-fit: cover;
   aspect-ratio: 4 / 5;
+}
+
+.photo-placeholder {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 5;
+}
+
+.placeholder-contours {
+  position: absolute;
+  inset: 0;
+  color: var(--brand-blue);
+  opacity: 0.28;
+}
+
+.placeholder-initials {
+  position: relative;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 3.2rem + 4vw, 6rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
 }
 
 .tech-accent {
@@ -296,10 +284,6 @@ const { hrefFor, goToSection } = useSectionNav()
     width: 100%;
   }
 
-  .stat-item {
-    padding-right: 1.25rem;
-    margin-right: 1.25rem;
-  }
 
   .tech-accent.top-right {
     right: -6px;
